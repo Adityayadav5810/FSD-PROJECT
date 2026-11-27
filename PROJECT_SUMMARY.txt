@@ -1,0 +1,134 @@
+================================================================================
+                        TRANSPORT ALLOCATION SYSTEM
+                             PROJECT SUMMARY
+================================================================================
+
+1. PROJECT OVERVIEW
+--------------------------------------------------------------------------------
+The Transport Allocation System is a frontend web application designed to manage
+fleet vehicles, drivers, transport requests, and vehicle-driver trip
+allocations. Built for a 5th-semester B.Tech CSE project, it emphasizes clean
+code, beginner-friendly architecture, and full client-side persistence without
+requiring a backend server or external database.
+
+
+2. TECHNOLOGY STACK
+--------------------------------------------------------------------------------
+- Framework       : React.js (JavaScript & JSX)
+- Build Tool      : Vite
+- Styling         : Plain CSS (src/index.css)
+- State Management: React Hooks (useState, useEffect)
+- Data Persistence: Browser LocalStorage (utils/storage.js)
+
+
+3. DEMO AUTHENTICATION CREDENTIALS
+--------------------------------------------------------------------------------
+- Username: admin
+- Password: admin123
+
+Session state is saved in LocalStorage under the key "tas_is_logged_in".
+Users cannot access the dashboard or management pages without logging in, and
+the session remains active across page refreshes until Logout is clicked.
+
+
+4. KEY FEATURES & MODULES
+--------------------------------------------------------------------------------
+A. Login & Access Control (src/pages/LoginPage.jsx, src/App.jsx)
+   - Validates username and password against fixed demo credentials.
+   - Displays error messages for missing or incorrect credentials.
+   - Provides a working Logout button in the sidebar.
+
+B. Dashboard Overview (src/pages/DashboardPage.jsx)
+   - Displays 5 summary cards:
+     * Total Vehicles
+     * Available Vehicles
+     * Total Drivers
+     * Pending Requests
+     * Completed Allocations
+   - Displays a Recent Allocations table showing the latest trips.
+
+C. Vehicles Management (src/pages/VehiclesPage.jsx)
+   - Add, view, edit, delete, and toggle availability (Available / Allocated).
+   - Fields: Vehicle Number, Vehicle Type (Bus, Mini Bus, Van, Car), Capacity,
+     and Availability Status.
+   - Validates required fields, positive seating capacity, duplicate vehicle
+     numbers, and prevents deleting or freeing vehicles assigned to active trips.
+
+D. Drivers Management (src/pages/DriversPage.jsx)
+   - Add, view, edit, delete, and toggle driver availability.
+   - Fields: Driver Name, 10-digit Phone Number, Driving License Number, and
+     Availability Status (Available / Allocated).
+   - Prevents duplicate license numbers and protects drivers on active trips.
+
+E. Transport Requests (src/pages/RequestsPage.jsx)
+   - Automatically generates sequential Request IDs (REQ-1001, REQ-1002, etc.).
+   - Fields: Request ID, Requester Name, Pickup Location, Destination,
+     Travel Date, Number of Passengers, and Request Status
+     (Pending / Allocated / Completed).
+   - Supports filtering by status, editing, completing, and deleting requests.
+
+F. Transport Allocation (src/pages/AllocationsPage.jsx)
+   - Matches a Pending transport request with an Available vehicle and an
+     Available driver.
+   - Enforces allocation rules:
+     1. Vehicle seating capacity must be >= number of requested passengers.
+     2. Only Available vehicles and Available drivers can be allocated.
+     3. Prevents double-booking of already allocated vehicles or drivers.
+     4. On allocation, vehicle, driver, and request statuses become Allocated.
+     5. Marking an allocation as Completed sets the request to Completed and
+        releases both the vehicle and driver back to Available.
+   - Displays clear error messages whenever an allocation rule is violated.
+
+
+5. DATA PERSISTENCE (LOCALSTORAGE KEYS)
+--------------------------------------------------------------------------------
+All data is stored in browser LocalStorage (seeded with sample records on first
+visit and preserved across browser refreshes):
+- tas_is_logged_in : Login session flag
+- tas_vehicles     : List of vehicles (starts with 5 sample vehicles)
+- tas_drivers      : List of drivers (starts with 4 sample drivers)
+- tas_requests     : List of transport requests (starts with 4 sample requests)
+- tas_allocations  : List of allocations (starts with 2 sample allocations)
+
+
+6. FOLDER STRUCTURE
+--------------------------------------------------------------------------------
+1234/
+|-- index.html                 (HTML entry point)
+|-- package.json               (Dependencies & npm scripts)
+|-- vite.config.js             (Vite React configuration)
+|-- README.md                  (Project documentation)
+|-- PROJECT_SUMMARY.txt        (This summary file)
+`-- src/
+    |-- main.jsx               (React DOM root render)
+    |-- App.jsx                (Main app layout, auth gate, state & storage)
+    |-- index.css              (Blue & white responsive dashboard styles)
+    |-- utils/
+    |   `-- storage.js         (LocalStorage helpers, sample data, ID helpers)
+    |-- components/
+    |   |-- Icons.jsx          (Inline SVG icons)
+    |   |-- Sidebar.jsx        (Navigation sidebar & logout button)
+    |   `-- StatusBadge.jsx    (Status badges for records)
+    `-- pages/
+        |-- LoginPage.jsx      (Admin login form)
+        |-- DashboardPage.jsx  (Summary cards & recent allocations)
+        |-- VehiclesPage.jsx   (Vehicle CRUD & availability)
+        |-- DriversPage.jsx    (Driver CRUD & availability)
+        |-- RequestsPage.jsx   (Transport requests CRUD & status)
+        `-- AllocationsPage.jsx(Core allocation & trip completion logic)
+
+
+7. HOW TO RUN THE PROJECT
+--------------------------------------------------------------------------------
+1. Install dependencies:
+   npm install
+
+2. Start the development server:
+   npm run dev
+
+3. Open the local URL shown in the terminal (typically http://localhost:5173/)
+   and log in using username "admin" and password "admin123".
+
+4. Build for production:
+   npm run build
+================================================================================
